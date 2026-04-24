@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Manage Enrollments{% endblock %}
+{% block content %}
+<h2>Manage Enrollments</h2>
+<div class="card">
+  <h3>Assign Course</h3>
+  <form method="POST" class="inline-form">
+    <select name="student_id" required>
+      <option value="">Select Student</option>
+      {% for s in students %}
+      <option value="{{ s.student_id }}">{{ s.name }} ({{ s.student_id }})</option>
+      {% endfor %}
+    </select>
+    <select name="course_id" required>
+      <option value="">Select Course</option>
+      {% for c in courses %}
+      <option value="{{ c.course_id }}">{{ c.course_name }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn" type="submit">Assign</button>
+  </form>
+</div>
+
+<div class="card">
+  <table>
+    <thead><tr><th>ID</th><th>Student</th><th>Course</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for e in enrollments %}
+      <tr>
+        <td>{{ e.enroll_id }}</td><td>{{ e.student_name }}</td><td>{{ e.course_name }}</td>
+        <td>
+          <form method="POST" action="{{ url_for('admin.delete_enrollment_route', enroll_id=e.enroll_id) }}" onsubmit="return confirm('Remove enrollment?')">
+            <button class="btn btn-danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">No enrollments found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

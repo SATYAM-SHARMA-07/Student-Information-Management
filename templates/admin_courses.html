@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Manage Courses{% endblock %}
+{% block content %}
+<h2>Manage Courses</h2>
+<div class="card">
+  <h3>Add Course</h3>
+  <form method="POST" class="inline-form">
+    <input name="course_name" placeholder="Course name" required />
+    <input name="credits" type="number" min="1" max="10" placeholder="Credits" required />
+    <button type="submit" class="btn">Add</button>
+  </form>
+</div>
+
+<div class="card">
+  <table>
+    <thead><tr><th>ID</th><th>Name</th><th>Credits</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for c in courses %}
+      <tr>
+        <form method="POST" action="{{ url_for('admin.update_course_route', course_id=c.course_id) }}">
+          <td>{{ c.course_id }}</td>
+          <td><input name="course_name" value="{{ c.course_name }}" required /></td>
+          <td><input name="credits" value="{{ c.credits }}" required /></td>
+          <td class="action-row">
+            <button type="submit" class="btn">Update</button>
+            <button
+              type="submit"
+              class="btn btn-danger"
+              formaction="{{ url_for('admin.delete_course_route', course_id=c.course_id) }}"
+              onclick="return confirm('Delete course?')"
+            >
+              Delete
+            </button>
+          </td>
+        </form>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">No courses found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
