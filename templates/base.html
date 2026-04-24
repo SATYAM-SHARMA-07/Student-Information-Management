@@ -1,32 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{% block title %}Student Management{% endblock %}</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
-  </head>
-  <body>
+</head>
+
+<body>
+
+<!-- 🔷 SIDEBAR -->
+{% if session.get('user_id') %}
+<div class="sidebar">
+    <h2>🎓 SMS</h2>
+
+    {% if session.get('role') == 'admin' %}
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/students">Students</a>
+        <a href="/admin/courses">Courses</a>
+        <a href="/admin/enrollments">Enrollments</a>
+        <a href="/admin/marks">Marks</a>
+        <a href="/admin/attendance">Attendance</a>
+    {% endif %}
+
+    {% if session.get('role') == 'student' %}
+        <a href="/student/dashboard">Dashboard</a>
+        <a href="/student/profile">Profile</a>
+    {% endif %}
+</div>
+{% endif %}
+
+<!-- 🔷 MAIN CONTENT -->
+<div class="main-content">
+
+    <!-- 🔷 TOP NAVBAR -->
     <nav class="navbar">
-      <h1>Student Management System</h1>
-      <div>
-        {% if session.get('user_id') %}
-        <span class="welcome">{{ session.get('name') }} ({{ session.get('role')|title }})</span>
-        <a href="{{ url_for('auth.logout') }}" class="btn btn-danger">Logout</a>
-        {% endif %}
-      </div>
+        <h1>Student Management System</h1>
+
+        <div class="nav-right">
+            {% if session.get('user_id') %}
+                <span class="welcome">
+                    👤 {{ session.get('name') }} ({{ session.get('role')|title }})
+                </span>
+
+                <a href="{{ url_for('auth.logout') }}" class="btn btn-danger">Logout</a>
+            {% endif %}
+        </div>
     </nav>
 
+    <!-- 🔷 FLASH MESSAGES -->
     <main class="container">
-      {% with messages = get_flashed_messages(with_categories=true) %} {% if messages %}
-      <div class="flash-wrapper">
-        {% for category, message in messages %}
-        <div class="flash {{ category }}">{{ message }}</div>
-        {% endfor %}
-      </div>
-      {% endif %} {% endwith %}
 
-      {% block content %}{% endblock %}
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-wrapper">
+            {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+
     </main>
-  </body>
+
+</div>
+
+</body>
 </html>

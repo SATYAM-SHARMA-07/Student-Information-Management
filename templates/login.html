@@ -1,23 +1,42 @@
 {% extends 'base.html' %}
 {% block title %}Login{% endblock %}
+
 {% block content %}
-<div class="card small-card">
-  <h2>Login</h2>
-  <form method="POST" class="form-grid">
-    <label>Email</label>
-    <input type="email" name="email" required />
 
-    <label>Password</label>
-    <input type="password" name="password" required />
+<div class="login-wrapper">
 
-    <label>Role</label>
-    <select name="role" required>
-      <option value="">Select role</option>
-      <option value="student">Student</option>
-      <option value="admin">Admin</option>
-    </select>
+    <div class="login-card">
 
-    <button type="submit" class="btn">Login</button>
-  </form>
+        <h2>🔐 Login</h2>
+        <p class="login-subtitle">Access your Student Management System</p>
+
+        <form method="POST" class="login-form">
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="Enter your email" required />
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter your password" required />
+            </div>
+
+            <div class="form-group">
+                <label>Role</label>
+                <select name="role" required>
+                    <option value="">Select role</option>
+                    <option value="student">🎓 Student</option>
+                    <option value="admin">🛠 Admin</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn login-btn">🚀 Login</button>
+
+        </form>
+
+    </div>
+
 </div>
+
 {% endblock %}

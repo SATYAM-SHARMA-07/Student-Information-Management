@@ -1,45 +1,114 @@
 {% extends 'base.html' %}
 {% block title %}Manage Marks{% endblock %}
+
 {% block content %}
-<h2>Manage Marks</h2>
-<div class="card">
-  <h3>Add / Update Marks</h3>
-  <form method="POST" class="inline-form">
-    <select name="student_id" required>
-      <option value="">Select Student</option>
-      {% for s in students %}
-      <option value="{{ s.student_id }}">{{ s.name }}</option>
-      {% endfor %}
-    </select>
-    <select name="course_id" required>
-      <option value="">Select Course</option>
-      {% for c in courses %}
-      <option value="{{ c.course_id }}">{{ c.course_name }}</option>
-      {% endfor %}
-    </select>
-    <input name="marks" type="number" min="0" max="100" placeholder="Marks" required />
-    <input name="grade" placeholder="Grade (A/B/C...)" required />
-    <button class="btn" type="submit">Save</button>
-  </form>
+
+<div class="page-header">
+    <h2>📊 Manage Marks</h2>
+    <p>Add, update, and track student performance</p>
 </div>
 
+<!-- 🔷 ADD / UPDATE MARKS -->
 <div class="card">
-  <table>
-    <thead><tr><th>ID</th><th>Student</th><th>Course</th><th>Marks</th><th>Grade</th><th>Action</th></tr></thead>
-    <tbody>
-      {% for m in marks_records %}
-      <tr>
-        <td>{{ m.marks_id }}</td><td>{{ m.student_name }}</td><td>{{ m.course_name }}</td><td>{{ m.marks }}</td><td>{{ m.grade }}</td>
-        <td>
-          <form method="POST" action="{{ url_for('admin.delete_marks_route', marks_id=m.marks_id) }}" onsubmit="return confirm('Delete marks record?')">
-            <button class="btn btn-danger" type="submit">Delete</button>
-          </form>
-        </td>
-      </tr>
-      {% else %}
-      <tr><td colspan="6">No marks found.</td></tr>
-      {% endfor %}
-    </tbody>
-  </table>
+    <h3>➕ Add / Update Marks</h3>
+
+    <form method="POST" class="form-grid">
+
+        <div class="form-group">
+            <label>Student</label>
+            <select name="student_id" required>
+                <option value="">Select Student</option>
+                {% for s in students %}
+                <option value="{{ s.student_id }}">{{ s.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Course</label>
+            <select name="course_id" required>
+                <option value="">Select Course</option>
+                {% for c in courses %}
+                <option value="{{ c.course_id }}">{{ c.course_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Marks</label>
+            <input name="marks" type="number" min="0" max="100" placeholder="Enter marks" required />
+        </div>
+
+        <div class="form-group">
+            <label>Grade</label>
+            <input name="grade" placeholder="A / B / C ..." required />
+        </div>
+
+        <div class="form-group full-width">
+            <button class="btn" type="submit">💾 Save Marks</button>
+        </div>
+
+    </form>
 </div>
+
+<!-- 🔷 MARKS TABLE -->
+<div class="card">
+    <h3>📋 Marks Records</h3>
+
+    <table class="styled-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Student</th>
+                <th>Course</th>
+                <th>Marks</th>
+                <th>Grade</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for m in marks_records %}
+            <tr>
+                <td>{{ m.marks_id }}</td>
+                <td>{{ m.student_name }}</td>
+                <td>{{ m.course_name }}</td>
+
+                <td>
+                    <span class="badge 
+                        {% if m.marks >= 75 %}
+                            badge-success
+                        {% elif m.marks >= 50 %}
+                            badge-warning
+                        {% else %}
+                            badge-danger
+                        {% endif %}
+                    ">
+                        {{ m.marks }}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="grade-pill">{{ m.grade }}</span>
+                </td>
+
+                <td>
+                    <form method="POST"
+                          action="{{ url_for('admin.delete_marks_route', marks_id=m.marks_id) }}"
+                          onsubmit="return confirm('Delete marks record?')">
+
+                        <button class="btn btn-danger">🗑 Delete</button>
+                    </form>
+                </td>
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="6" class="empty">No marks found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
 {% endblock %}

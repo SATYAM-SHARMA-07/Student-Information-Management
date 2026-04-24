@@ -1,15 +1,45 @@
 {% extends 'base.html' %}
 {% block title %}Admin Dashboard{% endblock %}
+
 {% block content %}
-<h2>Admin Dashboard</h2>
-<div class="card">
-  <p>Manage all student academic data using the links below.</p>
-  <div class="menu-grid">
-    <a href="{{ url_for('admin.students') }}" class="btn">Manage Students</a>
-    <a href="{{ url_for('admin.courses') }}" class="btn">Manage Courses</a>
-    <a href="{{ url_for('admin.enrollments') }}" class="btn">Manage Enrollments</a>
-    <a href="{{ url_for('admin.marks') }}" class="btn">Manage Marks</a>
-    <a href="{{ url_for('admin.attendance') }}" class="btn">Manage Attendance</a>
-  </div>
+
+<div class="page-header">
+    <h2>📊 Admin Dashboard</h2>
+    <p>Manage all student academic data from one place</p>
 </div>
+
+<div class="dashboard-grid">
+
+    <a href="{{ url_for('admin.students') }}" class="dashboard-card">
+        <div class="icon">🎓</div>
+        <h3>Students</h3>
+        <p>Manage student records</p>
+    </a>
+
+    <a href="{{ url_for('admin.courses') }}" class="dashboard-card">
+        <div class="icon">📘</div>
+        <h3>Courses</h3>
+        <p>Manage course details</p>
+    </a>
+
+    <a href="{{ url_for('admin.enrollments') }}" class="dashboard-card">
+        <div class="icon">📝</div>
+        <h3>Enrollments</h3>
+        <p>Assign courses to students</p>
+    </a>
+
+    <a href="{{ url_for('admin.marks') }}" class="dashboard-card">
+        <div class="icon">📊</div>
+        <h3>Marks</h3>
+        <p>Track student performance</p>
+    </a>
+
+    <a href="{{ url_for('admin.attendance') }}" class="dashboard-card">
+        <div class="icon">📅</div>
+        <h3>Attendance</h3>
+        <p>Monitor attendance records</p>
+    </a>
+
+</div>
+
 {% endblock %}

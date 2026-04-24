@@ -1,44 +1,101 @@
 {% extends 'base.html' %}
 {% block title %}Manage Attendance{% endblock %}
+
 {% block content %}
-<h2>Manage Attendance</h2>
-<div class="card">
-  <h3>Add / Update Attendance</h3>
-  <form method="POST" class="inline-form">
-    <select name="student_id" required>
-      <option value="">Select Student</option>
-      {% for s in students %}
-      <option value="{{ s.student_id }}">{{ s.name }}</option>
-      {% endfor %}
-    </select>
-    <select name="course_id" required>
-      <option value="">Select Course</option>
-      {% for c in courses %}
-      <option value="{{ c.course_id }}">{{ c.course_name }}</option>
-      {% endfor %}
-    </select>
-    <input name="attendance_percentage" type="number" min="0" max="100" step="0.01" placeholder="Attendance %" required />
-    <button class="btn" type="submit">Save</button>
-  </form>
+
+<div class="page-header">
+    <h2>📅 Manage Attendance</h2>
+    <p>Track and update student attendance easily</p>
 </div>
 
 <div class="card">
-  <table>
-    <thead><tr><th>ID</th><th>Student</th><th>Course</th><th>Attendance %</th><th>Action</th></tr></thead>
-    <tbody>
-      {% for a in attendance_records %}
-      <tr>
-        <td>{{ a.attendance_id }}</td><td>{{ a.student_name }}</td><td>{{ a.course_name }}</td><td>{{ a.attendance_percentage }}</td>
-        <td>
-          <form method="POST" action="{{ url_for('admin.delete_attendance_route', attendance_id=a.attendance_id) }}" onsubmit="return confirm('Delete attendance record?')">
-            <button class="btn btn-danger" type="submit">Delete</button>
-          </form>
-        </td>
-      </tr>
-      {% else %}
-      <tr><td colspan="5">No attendance records found.</td></tr>
-      {% endfor %}
-    </tbody>
-  </table>
+    <h3>➕ Add / Update Attendance</h3>
+
+    <form method="POST" class="form-grid">
+
+        <div class="form-group">
+            <label>Student</label>
+            <select name="student_id" required>
+                <option value="">Select Student</option>
+                {% for s in students %}
+                <option value="{{ s.student_id }}">{{ s.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Course</label>
+            <select name="course_id" required>
+                <option value="">Select Course</option>
+                {% for c in courses %}
+                <option value="{{ c.course_id }}">{{ c.course_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Attendance (%)</label>
+            <input name="attendance_percentage" type="number" min="0" max="100" step="0.01" placeholder="Enter percentage" required />
+        </div>
+
+        <div class="form-group full-width">
+            <button class="btn" type="submit">💾 Save Attendance</button>
+        </div>
+
+    </form>
 </div>
+
+<div class="card">
+    <h3>📊 Attendance Records</h3>
+
+    <table class="styled-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Student</th>
+                <th>Course</th>
+                <th>Attendance %</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for a in attendance_records %}
+            <tr>
+                <td>{{ a.attendance_id }}</td>
+                <td>{{ a.student_name }}</td>
+                <td>{{ a.course_name }}</td>
+                <td>
+                    <span class="badge 
+                        {% if a.attendance_percentage >= 75 %}
+                            badge-success
+                        {% elif a.attendance_percentage >= 50 %}
+                            badge-warning
+                        {% else %}
+                            badge-danger
+                        {% endif %}
+                    ">
+                        {{ a.attendance_percentage }}%
+                    </span>
+                </td>
+
+                <td>
+                    <form method="POST"
+                          action="{{ url_for('admin.delete_attendance_route', attendance_id=a.attendance_id) }}"
+                          onsubmit="return confirm('Delete attendance record?')">
+
+                        <button class="btn btn-danger" type="submit">🗑 Delete</button>
+                    </form>
+                </td>
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="5" class="empty">No attendance records found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
 {% endblock %}
