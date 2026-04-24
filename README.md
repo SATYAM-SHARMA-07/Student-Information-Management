@@ -28,18 +28,19 @@ A complete full-stack **Student Management System** built using **Flask** and **
 * Role-based access control
 
 ---
-
 ## 🖼️ Screenshots
-
-> Create a folder named **screenshots** in your project and add images there
 
 ### 🔑 Login Page
 
-![Login](screenshots/login.png)
+![Login](screenshots/login_page.png)
 
-### 📊 Student Dashboard
+### 📊 Student Dashboard (Profile)
 
-![Student Dashboard](screenshots/student_dashboard.png)
+![Student Profile](screenshots/student_profile.png)
+
+### 📈 Student Marks & Attendance
+
+![Student Marks](screenshots/student_marks_attendence.png)
 
 ### 🛠️ Admin Dashboard
 
@@ -47,11 +48,12 @@ A complete full-stack **Student Management System** built using **Flask** and **
 
 ### 👨‍🎓 Manage Students
 
-![Students](screenshots/admin_students.png)
+![Students](screenshots/admin_student.png)
 
-### 📚 Manage Courses
+### 📝 Manage Marks
 
-![Courses](screenshots/admin_courses.png)
+![Marks](screenshots/admin_marks.png)
+
 
 ---
 
