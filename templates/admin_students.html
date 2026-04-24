@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Manage Students{% endblock %}
+{% block content %}
+<h2>Manage Students</h2>
+<div class="card">
+  <h3>Add Student</h3>
+  <form method="POST" class="inline-form five-col">
+    <input name="name" placeholder="Name" required />
+    <input name="email" type="email" placeholder="Email" required />
+    <input name="password" type="password" placeholder="Password" required />
+    <input name="department" placeholder="Department" required />
+    <input name="year" type="number" min="1" max="8" placeholder="Year" required />
+    <button type="submit" class="btn">Add</button>
+  </form>
+</div>
+
+<div class="card">
+  <table>
+    <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Department</th><th>Year</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for s in students %}
+      <tr>
+        <form method="POST" action="{{ url_for('admin.update_student_route', student_id=s.student_id) }}">
+          <td>{{ s.student_id }}</td>
+          <td><input name="name" value="{{ s.name }}" required /></td>
+          <td><input name="email" value="{{ s.email }}" required /></td>
+          <td><input name="department" value="{{ s.department }}" required /></td>
+          <td><input name="year" value="{{ s.year }}" required /></td>
+          <td class="action-row">
+            <button type="submit" class="btn">Update</button>
+            <button
+              type="submit"
+              class="btn btn-danger"
+              formaction="{{ url_for('admin.delete_student_route', student_id=s.student_id) }}"
+              onclick="return confirm('Delete student?')"
+            >
+              Delete
+            </button>
+          </td>
+        </form>
+      </tr>
+      {% else %}
+      <tr><td colspan="6">No students found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

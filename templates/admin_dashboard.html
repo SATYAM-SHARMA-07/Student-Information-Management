@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<div class="card">
+  <p>Manage all student academic data using the links below.</p>
+  <div class="menu-grid">
+    <a href="{{ url_for('admin.students') }}" class="btn">Manage Students</a>
+    <a href="{{ url_for('admin.courses') }}" class="btn">Manage Courses</a>
+    <a href="{{ url_for('admin.enrollments') }}" class="btn">Manage Enrollments</a>
+    <a href="{{ url_for('admin.marks') }}" class="btn">Manage Marks</a>
+    <a href="{{ url_for('admin.attendance') }}" class="btn">Manage Attendance</a>
+  </div>
+</div>
+{% endblock %}
