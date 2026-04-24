@@ -1,10 +1,63 @@
-# Student Management System (Flask + MySQL)
+# 🎓 Student Management System (Flask + MySQL)
 
-A complete full-stack Student Management System with role-based authentication for **Student** and **Admin**.
+A complete full-stack **Student Management System** built using **Flask** and **MySQL**, featuring role-based authentication for **Admin** and **Student** with a modern UI.
 
-## Project Structure
+---
 
-```text
+## 🚀 Features
+
+### 👨‍🎓 Student Panel
+
+* View personal profile
+* View enrolled courses
+* Check marks and grades
+* Track attendance percentage
+
+### 🛠️ Admin Panel
+
+* Add / Update / Delete students
+* Manage courses
+* Assign & remove enrollments
+* Add / Update / Delete marks
+* Add / Update / Delete attendance
+
+### 🔐 Authentication
+
+* Single login page for Admin & Student
+* Session-based login system
+* Role-based access control
+
+---
+
+## 🖼️ Screenshots
+
+> Create a folder named **screenshots** in your project and add images there
+
+### 🔑 Login Page
+
+![Login](screenshots/login.png)
+
+### 📊 Student Dashboard
+
+![Student Dashboard](screenshots/student_dashboard.png)
+
+### 🛠️ Admin Dashboard
+
+![Admin Dashboard](screenshots/admin_dashboard.png)
+
+### 👨‍🎓 Manage Students
+
+![Students](screenshots/admin_students.png)
+
+### 📚 Manage Courses
+
+![Courses](screenshots/admin_courses.png)
+
+---
+
+## 🏗️ Project Structure
+
+```
 Student-Information-Management/
 ├── app.py
 ├── config.py
@@ -38,64 +91,108 @@ Student-Information-Management/
     └── student_dashboard.html
 ```
 
-## Features
+---
 
-- Role-based login with one login page (Student/Admin).
-- Session-based authentication persistence.
-- Student dashboard:
-  - Profile
-  - Enrolled courses
-  - Marks & grades
-  - Attendance percentage
-- Admin dashboard:
-  - CRUD for students
-  - CRUD for courses
-  - Course enrollment assignment/removal
-  - Add/update/delete marks
-  - Add/update/delete attendance
-- Secure parameterized database queries across all operations.
+## 🛠️ Tech Stack
 
-## Database Setup (MySQL)
+* **Frontend:** HTML, CSS
+* **Backend:** Flask (Python)
+* **Database:** MySQL
+* **Architecture:** MVC Pattern
 
-1. Create DB and tables:
-   ```bash
-   mysql -u root -p < schema.sql
-   ```
+---
 
-2. Default seeded credentials:
-   - Admin: `admin@example.com` / `admin123`
-   - Student: `student@example.com` / `student123`
+## ⚙️ Database Setup (MySQL)
 
-## Run Locally
+Run the following command:
 
-1. Create virtual environment and install dependencies:
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   pip install -r requirements.txt
-   ```
+```
+mysql -u root -p < schema.sql
+```
 
-2. Set environment variables (optional if using defaults):
-   ```bash
-   export SECRET_KEY='your-secret-key'
-   export MYSQL_HOST='localhost'
-   export MYSQL_PORT='3306'
-   export MYSQL_USER='root'
-   export MYSQL_PASSWORD='root'
-   export MYSQL_DATABASE='student_management'
-   ```
+### 🔑 Default Credentials
 
-3. Start Flask app:
-   ```bash
-   python app.py
-   ```
+| Role    | Email                                             | Password   |
+| ------- | ------------------------------------------------- | ---------- |
+| Admin   | [admin@example.com](mailto:admin@example.com)     | admin123   |
+| Student | [student@example.com](mailto:student@example.com) | student123 |
 
-4. Open in browser:
-   ```
-   http://127.0.0.1:5000
-   ```
+---
 
-## Notes
+## ▶️ Run Locally
 
-- This project intentionally uses plain-text passwords to keep the sample concise and beginner-friendly. For production, use hashed passwords (`werkzeug.security`).
-- Any admin update is saved immediately to MySQL and visible after refresh.
+### 1️⃣ Create Virtual Environment
+
+```
+python -m venv .venv
+```
+
+### 2️⃣ Activate Environment
+
+```
+source .venv/bin/activate      # Mac/Linux
+.venv\Scripts\activate         # Windows
+```
+
+### 3️⃣ Install Requirements
+
+```
+pip install -r requirements.txt
+```
+
+### 4️⃣ Configure Environment (Optional)
+
+```
+export SECRET_KEY='your-secret-key'
+export MYSQL_HOST='localhost'
+export MYSQL_PORT='3306'
+export MYSQL_USER='root'
+export MYSQL_PASSWORD='root'
+export MYSQL_DATABASE='student_management'
+```
+
+### 5️⃣ Run Application
+
+```
+python app.py
+```
+
+### 🌐 Open in Browser
+
+```
+http://127.0.0.1:5000
+```
+
+---
+
+## 📊 Key Functionalities
+
+* Real-time database updates using MySQL
+* Relational database design using ER concepts
+* SQL queries with joins, aggregates, and subqueries
+* Normalized database (up to 3NF)
+
+---
+
+---
+
+## 🎯 Future Improvements
+
+* Password encryption & security
+* Graphs for marks & attendance 📈
+* Student ranking system 🏆
+* REST API integration
+* Deployment (Render / AWS / Docker)
+
+---
+
+## 👨‍💻 Author
+
+**Satyam Sharma**
+B.Tech CSE – SRM AP
+
+---
+
+## ⭐ Support
+
+If you like this project, give it a ⭐ on GitHub!
