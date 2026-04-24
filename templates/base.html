@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Student Management{% endblock %}</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
 
-<!-- 🔷 SIDEBAR -->
 {% if session.get('user_id') %}
+
+<!-- 🔷 SIDEBAR -->
 <div class="sidebar">
     <h2>🎓 SMS</h2>
 
@@ -26,47 +27,37 @@
 
     {% if session.get('role') == 'student' %}
         <a href="/student/dashboard">Dashboard</a>
-        <a href="/student/profile">Profile</a>
     {% endif %}
 </div>
-{% endif %}
 
 <!-- 🔷 MAIN CONTENT -->
 <div class="main-content">
 
-    <!-- 🔷 TOP NAVBAR -->
     <nav class="navbar">
         <h1>Student Management System</h1>
 
-        <div class="nav-right">
-            {% if session.get('user_id') %}
-                <span class="welcome">
-                    👤 {{ session.get('name') }} ({{ session.get('role')|title }})
-                </span>
-
-                <a href="{{ url_for('auth.logout') }}" class="btn btn-danger">Logout</a>
-            {% endif %}
+        <div>
+            <span>{{ session.get('name') }}</span>
+            <a href="{{ url_for('auth.logout') }}" class="btn btn-danger">Logout</a>
         </div>
     </nav>
 
-    <!-- 🔷 FLASH MESSAGES -->
     <main class="container">
 
-        {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-        <div class="flash-wrapper">
-            {% for category, message in messages %}
-            <div class="flash {{ category }}">{{ message }}</div>
-            {% endfor %}
-        </div>
-        {% endif %}
-        {% endwith %}
+{% else %}
 
-        {% block content %}{% endblock %}
+<!-- 🔷 LOGIN MODE -->
+<main class="login-main">
 
-    </main>
+{% endif %}
 
+    {% block content %}{% endblock %}
+
+</main>
+
+{% if session.get('user_id') %}
 </div>
+{% endif %}
 
 </body>
 </html>

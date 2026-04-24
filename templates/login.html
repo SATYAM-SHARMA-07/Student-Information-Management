@@ -3,40 +3,65 @@
 
 {% block content %}
 
-<div class="login-wrapper">
+<div class="split-container">
 
-    <div class="login-card">
+    <!-- 🔷 LEFT PANEL -->
+    <div class="left-panel">
+        <div class="left-content">
 
-        <h2>🔐 Login</h2>
-        <p class="login-subtitle">Access your Student Management System</p>
+            <h2>Student Management System</h2>
 
-        <form method="POST" class="login-form">
+            <p class="tagline">Smart way to manage student data</p>
 
-            <div class="form-group">
-                <label>Email</label>
-                <input type="email" name="email" placeholder="Enter your email" required />
-            </div>
+            <ul class="features">
+                <li>📊 Track student performance</li>
+                <li>📅 Monitor attendance easily</li>
+                <li>📝 Manage courses & enrollments</li>
+                <li>🔐 Secure admin & student login</li>
+                <li>⚡ Fast & user-friendly system</li>
+            </ul>
 
-            <div class="form-group">
-                <label>Password</label>
-                <input type="password" name="password" placeholder="Enter your password" required />
-            </div>
+        </div>
+    </div>
 
-            <div class="form-group">
-                <label>Role</label>
+    <!-- 🔷 RIGHT PANEL -->
+    <div class="right-panel">
+
+        <div class="login-card">
+
+            <h2>🔐 Login</h2>
+            <p class="login-subtitle">Access your dashboard</p>
+
+            <form method="POST" class="login-form">
+
+                <input type="email" name="email" placeholder="Email" required />
+
+                <div class="password-group">
+                    <input type="password" name="password" id="password" placeholder="Password" required />
+                    <span class="toggle-password" onclick="togglePassword()">👁</span>
+                </div>
+
                 <select name="role" required>
-                    <option value="">Select role</option>
+                    <option value="">Select Role</option>
                     <option value="student">🎓 Student</option>
                     <option value="admin">🛠 Admin</option>
                 </select>
-            </div>
 
-            <button type="submit" class="btn login-btn">🚀 Login</button>
+                <button type="submit" class="btn login-btn">🚀 Login</button>
 
-        </form>
+            </form>
+
+        </div>
 
     </div>
 
 </div>
+
+<script>
+function togglePassword() {
+    const pass = document.getElementById("password");
+    pass.type = pass.type === "password" ? "text" : "password";
+}
+</script>
 
 {% endblock %}
